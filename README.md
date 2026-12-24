@@ -11,12 +11,12 @@ CrispRVariants (Lindsay et al., 2016; see Reference).
 This code accompanies the following paper (publication details to be added
 after publication).
 
-- Tentative title: MILD enables programmable regional genomic excision through
-  topology-defined paired nicking
+- Tentative title: Topology of Cas9 nickase–induced paired nicks governs the
+  propensity for kilobase-scale deletions
 - Authors: Yuya Namaki, Akiko Tomita, Yusuke Kojima, Yasushi Kikuchi,
-  Tomoo Owa, Kenta Yamasaki, Kenjiro Tadagaki, Tatsushi Yoshida,
-  Yumi Tsubokura, Yuto Inoue, Yoshie Masuda, Ryo Kato, Ryu Kawada,
-  Hidetoshi Sakurai, Akitsu Hotta, Shinichiro Nakada
+  Kenta Yamasaki, Tatsushi Yoshida, Kenjiro Tadagaki, Hiroyuki Sasanuma,
+  Yumi Tsubokura, Yuto Inoue, Yoshie Masuda, Tomoo Owa, Ryo Kato, Ryu Kawada,
+  Hidetoshi Sakurai, Akitsu Hotta and Shinichiro Nakada
 
 ## Contents
 
@@ -26,6 +26,12 @@ after publication).
     (for robustness checks)
   - BCMAP_heatmap.py — averages the breakpoint distributions from multiple
     outputs and generates a heatmap (used after the two analyses above)
+  - BCMAP_signature_splitter.py — the same analysis as BCMAP.py, with the
+    results written separately for three signature groups (for
+    signature-specific heatmaps)
+  - BCMAP_signature_heatmap.py — averages the breakpoint distributions of one
+    signature group across replicates and generates a heatmap (used after
+    BCMAP_signature_splitter.py)
 - excel_macros/
   - BCMAP_summary_macro.xlsm — Excel macro that merges the distribution
     sheets from BCMAP outputs (BCMAP_summary_macro.bas contains the same
@@ -70,6 +76,35 @@ after publication).
 
 For details on the input and output of each script, see the description at the
 top of each .py file.
+
+### Signature-specific heatmaps
+
+This analysis starts from the CrispRVariants files, not from BCMAP outputs.
+
+1. Run python/BCMAP_signature_splitter.py, selecting all replicates at once.
+   For each input it writes three workbooks: `BJ_1bp_<input>.xlsx` (blunt
+   joining / 1-bp overlap), `MH_<input>.xlsx` (microhomology of 2 bp or more)
+   and `Insertion_<input>.xlsx` (junction insertion). Error, Atypical and
+   Other entries are not included.
+2. Run python/BCMAP_signature_heatmap.py on the replicates of one group, then
+   repeat for the other two groups. Include a replicate that has no reads in
+   the group, as long as its original_breakpoint_reads is positive. Give each
+   run its own output name (for example `BP6R_BJ`), because files with the
+   same name are overwritten.
+
+Each replicate is divided by its total breakpoint reads of all three groups,
+so the values are fractions of all breakpoint reads, not of the selected
+group, and the region values of one group do not add up to 100%. The six
+regions are defined at the top of python/BCMAP_signature_heatmap.py.
+
+The Excel macros do not apply to the splitter outputs.
+
+## Version history
+
+- v1.10: Added BCMAP_signature_splitter.py and BCMAP_signature_heatmap.py.
+  The v1.00 scripts and macros are unchanged. The sheet in
+  sample_data/sample_input.xlsx was renamed to "sample" (data unchanged).
+- v1.00: First release.
 
 ## Reference
 
