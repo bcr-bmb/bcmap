@@ -101,7 +101,7 @@ The Excel macros do not apply to the splitter outputs.
 
 ## Version history
 
-- v1.10: Added BCMAP_signature_splitter.py and BCMAP_signature_heatmap.py.
+- v1.1.0: Added BCMAP_signature_splitter.py and BCMAP_signature_heatmap.py.
   The v1.00 scripts and macros are unchanged. The sheet in
   sample_data/sample_input.xlsx was renamed to "sample" (data unchanged).
 - v1.00: First release.
